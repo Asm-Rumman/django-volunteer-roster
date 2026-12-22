@@ -1,0 +1,33 @@
+{% extends "roster/base.html" %}
+{% block title %}{{ shift.title }}{% endblock %}
+{% block content %}
+<h1>{{ shift.title }}</h1>
+<p>{{ shift.date|date:"l d F Y" }}, {{ shift.start_time|time:"H:i" }} - {{ shift.end_time|time:"H:i" }}{% if shift.location %} at {{ shift.location }}{% endif %}</p>
+<p>Volunteers: <span class="badge {% if shift.is_full %}full{% endif %}">{{ shift.filled }} / {{ shift.capacity }}</span>
+  &middot; <a href="{% url 'roster:roster_csv' shift.pk %}">Download CSV</a></p>
+
+<table>
+  <tr><th>Volunteer</th><th>Email</th><th></th></tr>
+  {% for a in assignments %}
+  <tr>
+    <td>{{ a.volunteer.name }}</td>
+    <td>{{ a.volunteer.email }}</td>
+    <td>
+      <form method="post" action="{% url 'roster:remove_assignment' a.pk %}">{% csrf_token %}<button type="submit">Remove</button></form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">Nobody assigned yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Assign a volunteer</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {{ form.volunteer.errors }}
+  {{ form.volunteer }}
+  <button type="submit">Assign</button>
+</form>
+<p><a href="{% url 'roster:shift_list' %}">Back to shifts</a></p>
+{% endblock %}
