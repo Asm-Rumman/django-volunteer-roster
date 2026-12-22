@@ -1,0 +1,20 @@
+{% extends "roster/base.html" %}
+{% block content %}
+<h1>{% if show_past %}Past shifts{% else %}Upcoming shifts{% endif %}</h1>
+<p>
+  {% if show_past %}<a href="?">Show upcoming</a>{% else %}<a href="?past=1">Show past shifts</a>{% endif %}
+</p>
+<table>
+  <tr><th>Shift</th><th>Date</th><th>Time</th><th>Volunteers</th></tr>
+  {% for shift in shifts %}
+  <tr>
+    <td><a href="{% url 'roster:shift_detail' shift.pk %}">{{ shift.title }}</a></td>
+    <td>{{ shift.date|date:"D d M Y" }}</td>
+    <td>{{ shift.start_time|time:"H:i" }} - {{ shift.end_time|time:"H:i" }}</td>
+    <td><span class="badge {% if shift.filled_count >= shift.capacity %}full{% endif %}">{{ shift.filled_count }} / {{ shift.capacity }}</span></td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No shifts to show. Add some in the admin, or run <code>python manage.py seed_demo</code>.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
