@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Volunteer Roster{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #1f2933; }
+    header { background: #1d4e89; color: #fff; padding: .8rem 1.5rem; display: flex; gap: 1.5rem; align-items: center; }
+    header a { color: #fff; text-decoration: none; }
+    main { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: .55rem .7rem; text-align: left; border-bottom: 1px solid #e4e7eb; }
+    .badge { padding: .1rem .5rem; border-radius: 99px; font-size: .85rem; background: #d9f2e6; }
+    .badge.full { background: #fde0dd; }
+    .msg { padding: .6rem 1rem; border-radius: 6px; background: #e3f0ff; margin-bottom: .6rem; }
+    .msg.error, .errorlist { color: #a61b1b; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Volunteer Roster</strong>
+    <a href="{% url 'roster:shift_list' %}">Shifts</a>
+    <a href="{% url 'roster:volunteer_list' %}">Volunteers</a>
+    <a href="/admin/">Admin</a>
+  </header>
+  <main>
+    {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
