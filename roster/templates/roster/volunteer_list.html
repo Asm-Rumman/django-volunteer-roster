@@ -1,0 +1,15 @@
+{% extends "roster/base.html" %}
+{% block content %}
+<h1>Volunteers</h1>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Phone</th><th>Shifts</th><th>Status</th></tr>
+  {% for v in volunteers %}
+  <tr>
+    <td>{{ v.name }}</td><td>{{ v.email }}</td><td>{{ v.phone|default:"-" }}</td>
+    <td>{{ v.shift_count }}</td><td>{% if v.active %}Active{% else %}Inactive{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No volunteers yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
